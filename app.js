@@ -50,7 +50,7 @@ async function loadOrders() {
   app.innerHTML = '<p class="empty">Loading orders…</p>';
   try {
     if (!staffName) await loadStaff();
-    const data = await gql(ORDERS_QUERY, { q: 'fulfillment_status:unshipped status:open' });
+    const data = await gql(ORDERS_QUERY, { q: 'fulfillment_status:unshipped status:open -tag:scan-verified' });
     orders = data.orders.nodes
       .filter(o => o.sourceName !== 'pos')
       .filter(o => !o.tags.includes('scan-verified'))
